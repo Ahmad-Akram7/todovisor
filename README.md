@@ -1,153 +1,98 @@
 # TodoVisor
 
-**Un solo visor para todos tus archivos en Android. Sin permisos, sin internet, sin rastreo y sin anuncios.**
+**One viewer for your files on Android. No permissions, no internet, no tracking, no ads.**
 
-TodoVisor abre documentos, hojas de cálculo, presentaciones, libros, fotos, video, audio,
-Markdown, código, modelos 3D, planos CAD y archivos `.zip` directamente en el teléfono. Lo
-haces desde la app, desde **Abrir con** o desde **Compartir** en cualquier otra app. Es
-estrictamente un visor: no edita, no sube nada y no pide ninguna cuenta.
+TodoVisor opens documents, spreadsheets, presentations, books, photos, video, audio, Markdown, code, 3D models, CAD drawings and ZIP archives directly on your phone. Open files from the app, use **Open with**, or share them from another app. TodoVisor is strictly a viewer: it does not edit or upload your files, and it does not require an account.
 
-[![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84.svg?logo=android&logoColor=white)](https://github.com/bsolutionrd/TodoVisor/releases)
-[![Sin permisos](https://img.shields.io/badge/Permisos-ninguno-1D3E63.svg)](#cero-permisos-y-100--offline)
-[![Descargas](https://img.shields.io/github/downloads/bsolutionrd/TodoVisor/total?label=Descargas&color=1D3E63)](https://github.com/bsolutionrd/TodoVisor/releases)
+[![No permissions](https://img.shields.io/badge/Permissions-none-1D3E63.svg)](#zero-permissions-and-fully-offline)
+[![Downloads](https://img.shields.io/github/downloads/bsolutionrd/TodoVisor/total?label=Downloads&color=1D3E63)](https://github.com/bsolutionrd/TodoVisor/releases)
 
-<p align="center">
-  <a href="https://github.com/bsolutionrd/TodoVisor/releases/download/v2.14/TodoVisor-2.14.apk">
-    <img src="https://img.shields.io/badge/%E2%AC%87%20Descargar%20TodoVisor%202.14-5%2C51%20MB-1D3E63?style=for-the-badge&logo=android&logoColor=white" alt="Descargar TodoVisor 2.14">
-  </a>
-</p>
+- **Application ID:** `com.todovisor`
+- **Requirements:** Android 8.0 (API 26) or later
+- **Languages:** English and Spanish, selectable from the in-app menu
 
-<p align="center"><em>Versión pública actual: <strong>2.14</strong> (5,51 MB). El botón de arriba descarga el APK firmado desde <a href="https://github.com/bsolutionrd/TodoVisor/releases/tag/v2.14">Releases</a>.</em></p>
+## Download and install
 
-- **ID de aplicación:** `com.todovisor`
-- **Requisitos:** Android 8.0 (API 26) o superior
+1. Download the latest APK from [Releases](https://github.com/bsolutionrd/TodoVisor/releases).
+2. Open the APK on your phone and allow installation from that source if Android asks.
+3. If Play Protect warns that the developer is unknown, review the prompt and choose whether to continue.
 
-## Descargar e instalar
+To update, install the newer APK over the existing one. Your recent files and folders are retained.
 
-1. Descarga [`TodoVisor-2.14.apk`](https://github.com/bsolutionrd/TodoVisor/releases/download/v2.14/TodoVisor-2.14.apk) (5,51 MB) o entra a [**Releases**](https://github.com/bsolutionrd/TodoVisor/releases) para ver otras versiones.
-2. Ábrelo en tu teléfono y permite la instalación desde esa fuente si Android lo pide.
-3. Si Play Protect avisa de un desarrollador desconocido, es lo normal en una app de código abierto instalada fuera de la tienda: toca **Instalar de todos modos**.
+TodoVisor is currently distributed as an APK rather than through Google Play. The project website is [todovisor.perezsystems.com](https://todovisor.perezsystems.com/).
 
-Para actualizar, instala el APK nuevo encima del anterior. Tus recientes y tus carpetas se conservan.
+## Language selection
 
-> **Estado:** la primera versión pública es la **2.14** (11 de diciembre de 2026), como APK firmado en Releases. Por el momento TodoVisor se distribuye solo como APK, sin Google Play. La web está en https://todovisor.perezsystems.com/ y la política de privacidad en https://todovisor.perezsystems.com/privacidad.html.
+TodoVisor uses English by default and includes a Spanish translation. Open the app's overflow menu, choose **Language**, and select **Use device language**, **English**, or **Spanish**. Your choice is saved across app restarts. The device-language option follows Android's current language preference.
 
-## Descargas
+## Zero permissions and fully offline
 
-[![Descargas totales](https://img.shields.io/github/downloads/bsolutionrd/TodoVisor/total?label=Descargas%20totales&style=for-the-badge&color=1D3E63)](https://github.com/bsolutionrd/TodoVisor/releases)
-[![Descargas de la última versión](https://img.shields.io/github/downloads/bsolutionrd/TodoVisor/latest/total?label=%C3%9Altima%20versi%C3%B3n&style=for-the-badge&color=4A5D46)](https://github.com/bsolutionrd/TodoVisor/releases/latest)
+- **No Android permissions.** The final manifest requests no `android.permission.*`, including neither internet nor storage access. A build check fails if a dependency introduces an unexpected permission.
+- **Fully offline.** The viewers are bundled in the APK and run in an isolated WebView without network access. Your files stay on your device.
+- **No tracking or ads.** There are no analytics, third-party tracking SDKs, accounts or advertisements.
+- **Verifiable privacy.** The About screen asks Android which permissions the app actually has and displays the result.
 
-El contador se actualiza solo con las descargas del APK desde [Releases](https://github.com/bsolutionrd/TodoVisor/releases):
-el primero suma todas las versiones publicadas y el segundo solo la más reciente. Cuenta
-descargas hechas desde GitHub, no instalaciones, así que una misma persona que descarga dos
-veces cuenta dos veces.
+Files arrive through Android's Storage Access Framework and the **Open with** and **Share** actions. Android grants access only to the files and folders you select.
 
-## Cero permisos y 100 % offline
+## Features
 
-- **Cero permisos.** El manifiesto final no pide ningún `android.permission.*`, ni siquiera
-  `INTERNET` ni almacenamiento. Lo verifica en cada compilación la tarea
-  `check<Variante>Permissions`, que hace fallar el build si alguna dependencia agrega un permiso.
-- **100 % offline.** Todos los visores vienen dentro del APK y corren en un WebView aislado
-  sin acceso a la red. Nada sale del teléfono.
-- **Sin rastreo ni anuncios.** No hay analíticas, ni SDK de terceros, ni cuentas.
-- **Comprueba su propia promesa.** La pantalla **Acerca de** le pregunta a Android qué permisos
-  tiene la app y te muestra la respuesta.
+- **Recent files:** thumbnails, file sizes and reading progress. Pin, remove or clear recent entries.
+- **Folders:** search by name, sort by name, type, date or size, and filter by file type.
+- **Viewer:** hide the bars with a tap for full-screen reading, lock rotation and inspect file details.
+- **Unknown formats:** open unrecognized files as plain text when possible.
+- **In-document search:** PDF, Word, OpenDocument, RTF, EPUB, spreadsheets, slides, Markdown, text and code.
+- **Reading position:** return to the page, line, slide or cell where you stopped.
+- **Night mode** for PDF, Word and spreadsheets.
+- **Light, dark or system theme**, selected inside the app.
+- **Share, locate and print** the open file using Android's own interfaces.
+- **In-app language switcher** for English, Spanish or the device language.
 
-Recibe los archivos por el Storage Access Framework y por los intents **Abrir con** y
-**Compartir**, así que Android le entrega solo los documentos que tú eliges. Las carpetas se
-abren con un permiso puntual del sistema, también sin permiso de almacenamiento.
+## Supported formats
 
-## Funciones
-
-- **Inicio con recientes**: miniatura, tamaño y progreso de lectura de cada archivo. Puedes
-  fijar, quitar o limpiar los recientes.
-- **Carpetas**: búsqueda por nombre, orden por nombre, tipo, fecha o tamaño, y chips para
-  filtrar por tipo. Desde un archivo abierto pasas al siguiente o al anterior de la carpeta.
-- **Visor**: un toque oculta las barras para leer en pantalla completa. Puedes bloquear la
-  rotación y ver los detalles del archivo.
-- **Archivos desconocidos**: si un archivo no tiene un formato reconocido, TodoVisor ofrece
-  abrirlo como texto plano.
-- **Búsqueda dentro del documento** en PDF, Word, OpenDocument, RTF, EPUB, hojas, diapositivas,
-  Markdown, texto y código.
-- **Continúa donde lo dejaste**: retoma la página, la línea, la diapositiva o la celda donde
-  te quedaste.
-- **Modo nocturno** para PDF, Word y hojas de cálculo.
-- **Tema claro, oscuro o del sistema**, con un selector dentro de la app.
-- **Compartir, ubicar e imprimir** el archivo abierto mediante las pantallas propias de Android.
-
-## Formatos compatibles
-
-| Categoría | Formatos |
+| Category | Formats |
 | --- | --- |
-| Documentos | PDF, Word `.docx` `.docm` `.dotx`, Word 97-2003 `.doc`, OpenDocument `.odt`, texto enriquecido `.rtf` |
-| Libros | EPUB `.epub` sin DRM |
-| Hojas de cálculo | `.xlsx` `.xls` `.xlsm` `.xlsb` `.xltx` `.csv` `.ods` |
-| Presentaciones | PowerPoint `.pptx` `.ppsx` `.pptm` `.potx` |
-| Fotos | JPG, PNG, WebP, HEIC/HEIF, BMP, GIF animado, SVG, AVIF, ICO |
+| Documents | PDF, Word `.docx` `.docm` `.dotx`, Word 97–2003 `.doc`, OpenDocument `.odt`, Rich Text `.rtf` |
+| Books | DRM-free EPUB `.epub` |
+| Spreadsheets | `.xlsx` `.xls` `.xlsm` `.xlsb` `.xltx` `.csv` `.ods` |
+| Presentations | PowerPoint `.pptx` `.ppsx` `.pptm` `.potx` |
+| Images | JPG, PNG, WebP, HEIC/HEIF, BMP, animated GIF, SVG, AVIF, ICO |
 | Video | MP4, M4V, MOV, MKV, WebM, 3GP, AVI, FLV, MPEG-TS |
 | Audio | MP3, M4A, AAC, FLAC, WAV, OGG, Opus, AMR |
-| Markdown | `.md`, con fórmulas |
-| Páginas web | `.html` `.htm`, sin sus scripts |
-| Texto y código | `.txt` `.json` `.xml`, registros, subtítulos `.srt` `.vtt`, listas `.m3u`, `.nfo` y la mayoría de archivos fuente |
-| Archivos comprimidos | `.zip`, que se lista como una carpeta y cuyos archivos se abren sin descomprimir |
-| Modelos 3D | STL `.stl`, binario y de texto |
-| Planos CAD | DXF `.dxf` de texto |
+| Markdown | `.md`, including formulas |
+| Web pages | `.html` `.htm`, without their scripts |
+| Text and code | `.txt`, `.json`, `.xml`, logs, subtitles `.srt` `.vtt`, playlists `.m3u`, `.nfo` and most source files |
+| Archives | `.zip`, browsed like a folder; files open without extraction |
+| 3D models | Binary and text STL `.stl` |
+| CAD drawings | Text DXF `.dxf` |
 
-El formato `.ppt` binario antiguo no está soportado. La app lo explica y sugiere guardarlo
-de nuevo como `.pptx`.
+The legacy binary `.ppt` format is not supported. The app explains this and suggests saving the file as `.pptx`.
 
-## Identidad visual
+## Build from source
 
-**Logo Hoja + Lente.** Una hoja de documento con una lente de aumento. Es un ícono adaptativo
-con capa monocromática para los íconos temáticos de Android 13 o superior.
-
-**Paleta Propuesta C.** Un azul tinta sobrio con un verde hoja de acento. Los contrastes de
-texto cumplen WCAG AA en modo claro y en modo oscuro.
-
-| Rol | Claro | Oscuro |
-| --- | --- | --- |
-| Primario (azul tinta) | `#1D3E63` | contenedor `#1D344E` |
-| Secundario (verde hoja) | `#4A5D46` | `#A5BA9F` |
-| Fondo | `#F3F5F8` | `#0F1318` |
-| Superficie | blanco | `#181E26` |
-
-La interfaz usa Views y Material 3, con textos en español latinoamericano y objetivos táctiles
-de al menos 48 dp.
-
-## Compilar desde el código
-
-Se necesita el JDK 21 y el Android SDK.
+You need JDK 21 and the Android SDK.
 
 ```sh
-./gradlew test            # pruebas unitarias (Robolectric)
-./gradlew assembleDebug   # APK de depuración: com.todovisor.debug
-./gradlew assembleRelease # APK de release: com.todovisor
+./gradlew test
+./gradlew assembleDebug
+./gradlew assembleRelease
 ```
 
-La firma de release solo se activa si existe `keystore/todovisor.jks` y las propiedades
-`TODOVISOR_STORE_PASSWORD` y `TODOVISOR_KEY_PASSWORD` en `~/.gradle/gradle.properties`.
-Esa llave nunca se sube al repositorio. Sin ella, Gradle genera
-`app-release-unsigned.apk`, que puedes firmar en local con `apksigner`.
+The release signing configuration is enabled only when `keystore/todovisor.jks` and the `TODOVISOR_STORE_PASSWORD` and `TODOVISOR_KEY_PASSWORD` properties exist in `~/.gradle/gradle.properties`. Never commit the signing key or passwords. Without them, Gradle produces an unsigned release APK.
 
-## Créditos
+## Credits
 
-TodoVisor es una adaptación de [**Gander**](https://github.com/mokshablr/gander), creado por
-[Arjun Maniyani](https://arjun.maniyani.com/). Todo el motor de visualización, los lectores
-propios y la arquitectura de cero permisos vienen de Gander. TodoVisor aporta el rediseño
-visual, la identidad, la traducción y las mejoras de uso descritas arriba.
+TodoVisor is an adaptation of [Gander](https://github.com/mokshablr/gander), created by [Arjun Maniyani](https://arjun.maniyani.com/). The viewing engine, native readers and zero-permission architecture originate in Gander. TodoVisor adds its visual redesign, product identity, translations and usability improvements.
 
-Bibliotecas incluidas, con sus licencias:
+Bundled libraries and their licenses include:
 
 - pdf.js (Apache-2.0), JSZip (MIT), docx-preview (Apache-2.0), SheetJS CE (Apache-2.0)
-- PPTXjs y divs2slides (MIT), jQuery 1.11 (MIT), D3 3.x y NVD3 (BSD/Apache)
-- marked (MIT), DOMPurify (Apache-2.0/MPL), KaTeX (MIT, con fuentes OFL-1.1)
+- PPTXjs and divs2slides (MIT), jQuery 1.11 (MIT), D3 3.x and NVD3 (BSD/Apache)
+- marked (MIT), DOMPurify (Apache-2.0/MPL), KaTeX (MIT, with OFL-1.1 fonts)
 
-La app no incluye bibliotecas nativas. El texto completo de cada licencia va dentro de la app,
-en **Acerca de**.
+The full license texts are included in the app under **About** and in the repository.
 
-## Licencia
+## License
 
-[MIT](LICENSE). Copyright © 2026 Arjun Maniyani por Gander, y © 2026 bsolutionrd por las
-modificaciones de TodoVisor. El aviso de copyright original se conserva en [`LICENSE`](LICENSE),
-como pide la licencia MIT.
+[MIT](LICENSE). Copyright © 2026 Arjun Maniyani for Gander and © 2026 bsolutionrd for TodoVisor modifications. The original copyright notice is retained in `LICENSE`, as required by the MIT license.
