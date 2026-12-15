@@ -55,6 +55,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import androidx.core.content.IntentCompat
 import androidx.core.net.toUri
+import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
@@ -620,6 +621,10 @@ open class ViewerActivity : AppCompatActivity() {
         }
 
         photos.pointAt(toolbar, uri)
+        toolbar.menu.findItem(R.id.action_language)?.setOnMenuItemClickListener {
+            showLanguageDialog()
+            true
+        }
         toolbar.menu.findItem(R.id.action_file_details)?.setOnMenuItemClickListener {
             showFileDetails()
             true
@@ -643,6 +648,37 @@ open class ViewerActivity : AppCompatActivity() {
                 else -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
             }
         }
+    }
+
+    private fun showLanguageDialog() {
+        val locales = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales()
+        val current = locales.toLanguageTags().substringBefore('-')
+        val selected = when {
+            locales.isEmpty -> 0
+            current == "en" -> 1
+            current == "es" -> 2
+            else -> 0
+        }
+        val labels = arrayOf(
+            getString(R.string.language_system),
+            getString(R.string.language_english),
+            getString(R.string.language_spanish),
+        )
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.language)
+            .setSingleChoiceItems(labels, selected) { dialog, which ->
+                val tags = when (which) {
+                    1 -> "en"
+                    2 -> "es"
+                    else -> ""
+                }
+                androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                    LocaleListCompat.forLanguageTags(tags)
+                )
+                dialog.dismiss()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun showFileDetails() {
