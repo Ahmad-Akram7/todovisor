@@ -27,6 +27,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.os.LocaleListCompat
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -238,6 +239,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.action_filter -> { showFilterDialog(); true }
                 R.id.action_select, R.id.action_delete, R.id.action_delete_for_good -> true
                 R.id.action_theme -> { showThemeDialog(); true }
+                R.id.action_language -> { showLanguageDialog(); true }
                 R.id.action_clear_recents -> { confirmClearRecents(); true }
                 R.id.action_play -> { openPlayListing(); true }
                 R.id.action_share_app -> { shareGander(); true }
@@ -751,6 +753,37 @@ class MainActivity : AppCompatActivity() {
             .setTitle(R.string.theme)
             .setSingleChoiceItems(labels, modes.indexOf(Settings.themeMode(this))) { dialog, which ->
                 Settings.setThemeMode(this, modes[which])
+                dialog.dismiss()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun showLanguageDialog() {
+        val locales = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales()
+        val current = locales.toLanguageTags().substringBefore('-')
+        val selected = when {
+            locales.isEmpty -> 0
+            current == "en" -> 1
+            current == "es" -> 2
+            else -> 0
+        }
+        val labels = arrayOf(
+            getString(R.string.language_system),
+            getString(R.string.language_english),
+            getString(R.string.language_spanish),
+        )
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.language)
+            .setSingleChoiceItems(labels, selected) { dialog, which ->
+                val tags = when (which) {
+                    1 -> "en"
+                    2 -> "es"
+                    else -> ""
+                }
+                androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                    LocaleListCompat.forLanguageTags(tags)
+                )
                 dialog.dismiss()
             }
             .setNegativeButton(android.R.string.cancel, null)
