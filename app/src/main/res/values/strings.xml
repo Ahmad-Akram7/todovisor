@@ -329,6 +329,10 @@
     <string name="filter_photos">Photos</string>
     <string name="sort_line">Order: %1$s</string>
     <string name="type_line">Type: %1$s</string>
+    <string name="language">Language</string>
+    <string name="language_system">Use device language</string>
+    <string name="language_english">English</string>
+    <string name="language_spanish">Spanish</string>
     <string name="theme">Theme</string>
     <string name="theme_system">Follow system</string>
     <string name="theme_light">Light</string>

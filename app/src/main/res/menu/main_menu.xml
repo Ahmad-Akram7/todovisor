@@ -48,6 +48,10 @@
          over in place. Both open the listing; MainActivity.installedFromPlay picks the
          title. -->
     <item
+        android:id="@+id/action_language"
+        android:title="@string/language"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_theme"
         android:title="@string/theme"
         app:showAsAction="never" />
