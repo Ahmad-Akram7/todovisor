@@ -5,9 +5,9 @@
 TodoVisor opens documents, spreadsheets, presentations, books, photos, video, audio, Markdown, code, 3D models, CAD drawings and ZIP archives directly on your phone. Open files from the app, use **Open with**, or share them from another app. TodoVisor is strictly a viewer: it does not edit or upload your files, and it does not require an account.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84.svg?logo=android&logoColor=white)](https://github.com/bsolutionrd/TodoVisor/releases)
+[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84.svg?logo=android&logoColor=white)](https://github.com/Ahmad-Akram7/todovisor/releases)
 [![No permissions](https://img.shields.io/badge/Permissions-none-1D3E63.svg)](#zero-permissions-and-fully-offline)
-[![Downloads](https://img.shields.io/github/downloads/bsolutionrd/TodoVisor/total?label=Downloads&color=1D3E63)](https://github.com/bsolutionrd/TodoVisor/releases)
+[![Downloads](https://img.shields.io/github/downloads/bsolutionrd/TodoVisor/total?label=Downloads&color=1D3E63)](https://github.com/Ahmad-Akram7/todovisor/releases)
 
 - **Application ID:** `com.todovisor`
 - **Requirements:** Android 8.0 (API 26) or later
@@ -15,13 +15,13 @@ TodoVisor opens documents, spreadsheets, presentations, books, photos, video, au
 
 ## Download and install
 
-1. Download the latest APK from [Releases](https://github.com/bsolutionrd/TodoVisor/releases).
+1. Download the latest APK from [Releases](https://github.com/Ahmad-Akram7/todovisor/releases).
 2. Open the APK on your phone and allow installation from that source if Android asks.
 3. If Play Protect warns that the developer is unknown, review the prompt and choose whether to continue.
 
 To update, install the newer APK over the existing one. Your recent files and folders are retained.
 
-TodoVisor is currently distributed as an APK rather than through Google Play. The project website is [todovisor.perezsystems.com](https://todovisor.perezsystems.com/).
+TodoVisor is currently distributed as an APK rather than through Google Play. This fork publishes installable APKs through its [GitHub Releases](https://github.com/Ahmad-Akram7/todovisor/releases) page. It is not currently listed on Google Play.
 
 ## Language selection
 
@@ -79,7 +79,7 @@ You need JDK 21 and the Android SDK.
 ./gradlew assembleRelease
 ```
 
-The release signing configuration is enabled only when `keystore/todovisor.jks` and the `TODOVISOR_STORE_PASSWORD` and `TODOVISOR_KEY_PASSWORD` properties exist in `~/.gradle/gradle.properties`. Never commit the signing key or passwords. Without them, Gradle produces an unsigned release APK.
+The release signing configuration is enabled only when `keystore/todovisor.jks` and the `TODOVISOR_STORE_PASSWORD` and `TODOVISOR_KEY_PASSWORD` Gradle properties are provided. Never commit the signing key or passwords. Without them, Gradle produces an unsigned release APK. See [the release guide](docs/RELEASING.md) for the one-time GitHub Actions signing setup and publishing process.
 
 ## Credits
 

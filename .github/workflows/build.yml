@@ -83,6 +83,20 @@ jobs:
       - name: Lint
         run: ./gradlew lintDebug
 
+      # Keep the complete lint report when CI fails so every finding can be fixed,
+      # rather than exposing only the first error in the Gradle console.
+      - name: Upload lint reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-lint-reports
+          path: |
+            app/build/reports/lint-results-debug.html
+            app/build/reports/lint-results-debug.xml
+            app/build/reports/lint-results-debug.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Build debug APK
         run: ./gradlew assembleDebug
 
