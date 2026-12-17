@@ -20,6 +20,12 @@ On Linux, encode the keystore with:
 base64 -w 0 todovisor.jks
 ```
 
+On Windows PowerShell:
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("todovisor.jks"))
+```
+
 On macOS:
 
 ```sh
@@ -27,6 +33,10 @@ base64 < todovisor.jks | tr -d '\\n'
 ```
 
 Do not paste the keystore or passwords into issues, commits, workflow files, or chat messages.
+
+## Existing official TodoVisor installations
+
+This fork keeps the original application ID, `com.todovisor`, but its release APK will be signed with a different private key from the upstream developer's APK. Android will not install it as an in-place update over the upstream-signed app. If the upstream app is installed, you must uninstall it before installing this fork's first release; uninstalling clears the app's local recent-file history and folder grants. Decide before publishing if a separate application ID is preferred instead.
 
 ## Publish the first release
 
