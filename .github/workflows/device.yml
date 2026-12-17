@@ -11,6 +11,14 @@ on:
     - cron: '17 21 * * *'
   push:
     tags: ['v*']
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/src/**'
+      - 'app/build.gradle.kts'
+      - 'gradle/**'
+      - 'build.gradle.kts'
+      - '.github/workflows/device.yml'
   workflow_dispatch:
 
 permissions:
