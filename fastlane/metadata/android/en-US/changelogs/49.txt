@@ -1,0 +1,6 @@
+TodoVisor 2.15
+
+- Fixed PDF renderer startup in Android's isolated process.
+- Improved screen rotation compatibility on Android 8 and newer.
+- Added English/Spanish language selection.
+- Prepared a properly signed release build and cleaned up the app's debug launcher label.
