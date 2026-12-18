@@ -9,5 +9,4 @@
     <dimen name="welcome_tile_size">76dp</dimen>
     <dimen name="welcome_tile_text">19sp</dimen>
     <dimen name="welcome_tile_gap">8dp</dimen>
-    <dimen name="welcome_action_min_width">340dp</dimen>
 </resources>
