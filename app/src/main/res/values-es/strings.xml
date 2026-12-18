@@ -103,7 +103,6 @@
     <string name="switch_to_play">Cambiar a Google Play</string>
     <string name="share_app">Compartir</string>
     <string name="share_app_text">TodoVisor, un visor de archivos sin conexión para Android: %1$s</string>
-    <string name="about_version">Versión %1$s</string>
     <string name="about_permissions_label">Permisos que pide esta app</string>
     <string name="about_permissions_none">Ninguno</string>
     <string name="about_permissions_detail">Se le pregunta a Android en este momento, no está escrito de antemano. Tampoco tiene permiso de internet, así que no puede enviar tus archivos a ningún lado.</string>
@@ -142,6 +141,7 @@
     <plurals name="photos_selected">
         <item quantity="one">%d seleccionado</item>
         <item quantity="other">%d seleccionados</item>
+            <item quantity="many">%d seleccionados</item>
     </plurals>
     <string name="select_photo">Seleccionar esta foto</string>
     <string name="unselect_photo">Quitar la selección</string>
@@ -151,19 +151,23 @@
     <plurals name="photos_trashed">
         <item quantity="one">%d foto se movió a la papelera</item>
         <item quantity="other">%d fotos se movieron a la papelera</item>
+            <item quantity="many">%d fotos se movieron a la papelera</item>
     </plurals>
     <plurals name="photos_not_trashed">
         <item quantity="one">%d foto no se pudo mover a la papelera</item>
         <item quantity="other">%d fotos no se pudieron mover a la papelera</item>
+            <item quantity="many">%d fotos no se pudieron mover a la papelera</item>
     </plurals>
     <string name="file_not_trashed">No se pudo mover el archivo a la papelera</string>
     <plurals name="files_trashed">
         <item quantity="one">%d archivo se movió a la papelera</item>
         <item quantity="other">%d archivos se movieron a la papelera</item>
+            <item quantity="many">%d archivos se movieron a la papelera</item>
     </plurals>
     <plurals name="files_not_trashed">
         <item quantity="one">%d archivo no se pudo mover a la papelera</item>
         <item quantity="other">%d archivos no se pudieron mover a la papelera</item>
+            <item quantity="many">%d archivos no se pudieron mover a la papelera</item>
     </plurals>
     <string name="delete_for_good">Eliminar para siempre</string>
     <string name="photo_deleted">Eliminado</string>
@@ -172,18 +176,22 @@
     <plurals name="photos_deleted">
         <item quantity="one">%d foto eliminada</item>
         <item quantity="other">%d fotos eliminadas</item>
+            <item quantity="many">%d fotos eliminadas</item>
     </plurals>
     <plurals name="photos_not_deleted">
         <item quantity="one">%d foto no se pudo eliminar</item>
         <item quantity="other">%d fotos no se pudieron eliminar</item>
+            <item quantity="many">%d fotos no se pudieron eliminar</item>
     </plurals>
     <plurals name="files_deleted">
         <item quantity="one">%d archivo eliminado</item>
         <item quantity="other">%d archivos eliminados</item>
+            <item quantity="many">%d archivos eliminados</item>
     </plurals>
     <plurals name="files_not_deleted">
         <item quantity="one">%d archivo no se pudo eliminar</item>
         <item quantity="other">%d archivos no se pudieron eliminar</item>
+            <item quantity="many">%d archivos no se pudieron eliminar</item>
     </plurals>
     <string name="photos_trashed_some">%1$s. %2$s</string>
     <string name="rotate_photo">Girar</string>
@@ -224,9 +232,7 @@
     <string name="filter_excel">Excel</string>
     <string name="filter_media">Medios</string>
     <string name="filter_other">Otros</string>
-    <string name="filter_photos">Fotos</string>
     <string name="sort_line">Orden: %1$s</string>
-    <string name="type_line">Tipo: %1$s</string>
     <string name="language">Idioma</string>
     <string name="language_system">Usar el idioma del dispositivo</string>
     <string name="language_english">Inglés</string>
@@ -236,13 +242,11 @@
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
     <string name="clear_recents">Limpiar recientes</string>
-    <string name="clear_recents_title">¿Limpiar los archivos recientes?</string>
     <string name="clear_recents_message">Los archivos se quedan donde están. TodoVisor solo olvida la lista y pierde el acceso a los que abrió por su cuenta.</string>
     <string name="clear_recents_confirm">Limpiar</string>
     <string name="remove_from_recents">Quitar de recientes</string>
     <string name="pin">Fijar arriba</string>
     <string name="unpin">Desfijar</string>
-    <string name="pinned">Fijado</string>
     <string name="recent_menu">Acciones del archivo</string>
     <string name="progress_page">pág. %1$d/%2$d</string>
     <string name="progress_slide">diap. %1$d/%2$d</string>
@@ -258,11 +262,4 @@
     <string name="detail_exact_size">%1$s (%2$s bytes)</string>
     <string name="open_as_plain_text">Abrir como texto plano</string>
     <string name="open_as_plain_text_message">El formato de este archivo no se reconoce. Se puede mostrar como texto plano sin salir de TodoVisor.</string>
-    <string name="welcome_word">Word</string>
-    <string name="welcome_excel">Excel</string>
-    <string name="welcome_slides">PowerPoint</string>
-    <string name="welcome_photos">Fotos</string>
-    <string name="welcome_video">Video</string>
-    <string name="welcome_audio">Audio</string>
-    <string name="welcome_text">Texto</string>
 </resources>

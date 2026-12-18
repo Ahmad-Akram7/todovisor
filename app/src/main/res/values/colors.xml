@@ -50,6 +50,4 @@
 
     <!-- Fondo de un audio: oscuro sea cual sea el tema, para que no se invierta. -->
     <color name="audio_backdrop">#FF0F1318</color>
-
-    <color name="ic_launcher_background">#1D3E63</color>
 </resources>
