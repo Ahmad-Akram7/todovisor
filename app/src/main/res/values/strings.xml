@@ -165,7 +165,6 @@
     <!-- What Share hands over. The link is the site rather than the Play listing, so it
          works for whoever receives it, however they install. -->
     <string name="share_app_text">TodoVisor, an offline file viewer for Android: %1$s</string>
-    <string name="about_version">Version %1$s</string>
     <string name="about_permissions_label">Permissions this app requests</string>
     <string name="about_permissions_none">None</string>
     <!-- Sits under the permission line, which TodoVisor reads back from Android at
@@ -326,9 +325,7 @@
     <string name="filter_excel">Excel</string>
     <string name="filter_media">Media</string>
     <string name="filter_other">Other</string>
-    <string name="filter_photos">Photos</string>
     <string name="sort_line">Order: %1$s</string>
-    <string name="type_line">Type: %1$s</string>
     <string name="language">Language</string>
     <string name="language_system">Use device language</string>
     <string name="language_english">English</string>
@@ -338,13 +335,11 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="clear_recents">Clear recents</string>
-    <string name="clear_recents_title">Clear recent files?</string>
     <string name="clear_recents_message">The files stay where they are. TodoVisor only forgets the list, and loses access to the ones it opened on its own.</string>
     <string name="clear_recents_confirm">Clear</string>
     <string name="remove_from_recents">Remove from recents</string>
     <string name="pin">Pin to top</string>
     <string name="unpin">Unpin</string>
-    <string name="pinned">Pinned</string>
     <string name="recent_menu">File actions</string>
     <string name="progress_page">p. %1$d/%2$d</string>
     <string name="progress_slide">slide %1$d/%2$d</string>
@@ -360,11 +355,4 @@
     <string name="detail_exact_size">%1$s (%2$s bytes)</string>
     <string name="open_as_plain_text">Open as plain text</string>
     <string name="open_as_plain_text_message">This file’s format isn’t recognized. It can be shown as plain text without leaving TodoVisor.</string>
-    <string name="welcome_word">Word</string>
-    <string name="welcome_excel">Excel</string>
-    <string name="welcome_slides">PowerPoint</string>
-    <string name="welcome_photos">Photos</string>
-    <string name="welcome_video">Video</string>
-    <string name="welcome_audio">Audio</string>
-    <string name="welcome_text">Text</string>
 </resources>
