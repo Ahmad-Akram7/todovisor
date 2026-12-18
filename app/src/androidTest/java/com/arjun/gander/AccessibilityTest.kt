@@ -173,6 +173,7 @@ class AccessibilityTest {
             DeviceFixtures.viewIntent("locked.zip")
         ).use { scenario ->
             awaitRows(scenario)
+            scrollToTitle(scenario, "zipcrypto.txt")
             onView(allOf(withId(R.id.title), withText("zipcrypto.txt"))).perform(click())
             checkFrom(onView(withText(R.string.password_title)).inRoot(isDialog()))
         }
@@ -190,6 +191,23 @@ class AccessibilityTest {
                     .menu.performIdentifierAction(R.id.action_name_encoding, 0)
             }
             checkFrom(onView(withText(R.string.name_encoding)).inRoot(isDialog()))
+        }
+    }
+
+    /** Scrolls an off-screen archive row into view before Espresso matches it. */
+    private fun scrollToTitle(scenario: ActivityScenario<ViewerActivity>, title: String) {
+        scenario.onActivity { activity ->
+            val container = activity.findViewById<FrameLayout>(R.id.container)
+            val rv = (0 until container.childCount).map { container.getChildAt(it) }
+                .filterIsInstance<RecyclerView>().firstOrNull()
+                ?: throw AssertionError("archive list is missing")
+            val adapter = rv.adapter ?: throw AssertionError("archive adapter is missing")
+            val position = (0 until adapter.itemCount).firstOrNull { index ->
+                val holder = adapter.createViewHolder(rv, adapter.getItemViewType(index))
+                adapter.bindViewHolder(holder, index)
+                holder.itemView.findViewById<android.widget.TextView>(R.id.title)?.text == title
+            } ?: throw AssertionError("archive entry not found: $title")
+            rv.scrollToPosition(position)
         }
     }
 
