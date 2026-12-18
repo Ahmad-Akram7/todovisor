@@ -1,5 +1,14 @@
 # Historial de cambios
 
+## 2.15 (2026-12-18)
+
+Primera versión de TodoVisor mantenida en este fork, con correcciones de estabilidad y compatibilidad.
+
+- Se corrige el inicio del proceso aislado de renderizado PDF: ya no intenta leer preferencias de usuario antes de inicializar el servicio.
+- Se corrige la consulta de orientación de pantalla para mantener compatibilidad con Android 8.0 (API 26) y versiones posteriores.
+- Se prepara la compilación de lanzamiento firmada y se separa el nombre visible de la aplicación de la variante de depuración.
+- Se añade el selector de idioma inglés/español y se conserva el funcionamiento de la interfaz traducida.
+
 TodoVisor es una adaptación en español de [Gander](https://github.com/mokshablr/gander),
 de Arjun Maniyani, bajo licencia MIT. Arriba van los cambios de TodoVisor. Debajo, marcado
 como tal y sin retocar, queda el historial del proyecto original, porque el motor de
