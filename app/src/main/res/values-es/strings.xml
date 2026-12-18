@@ -142,6 +142,7 @@
     <plurals name="photos_selected">
         <item quantity="one">%d seleccionado</item>
         <item quantity="other">%d seleccionados</item>
+            <item quantity="many">%d seleccionados</item>
     </plurals>
     <string name="select_photo">Seleccionar esta foto</string>
     <string name="unselect_photo">Quitar la selección</string>
@@ -151,19 +152,23 @@
     <plurals name="photos_trashed">
         <item quantity="one">%d foto se movió a la papelera</item>
         <item quantity="other">%d fotos se movieron a la papelera</item>
+            <item quantity="many">%d fotos se movieron a la papelera</item>
     </plurals>
     <plurals name="photos_not_trashed">
         <item quantity="one">%d foto no se pudo mover a la papelera</item>
         <item quantity="other">%d fotos no se pudieron mover a la papelera</item>
+            <item quantity="many">%d fotos no se pudieron mover a la papelera</item>
     </plurals>
     <string name="file_not_trashed">No se pudo mover el archivo a la papelera</string>
     <plurals name="files_trashed">
         <item quantity="one">%d archivo se movió a la papelera</item>
         <item quantity="other">%d archivos se movieron a la papelera</item>
+            <item quantity="many">%d archivos se movieron a la papelera</item>
     </plurals>
     <plurals name="files_not_trashed">
         <item quantity="one">%d archivo no se pudo mover a la papelera</item>
         <item quantity="other">%d archivos no se pudieron mover a la papelera</item>
+            <item quantity="many">%d archivos no se pudieron mover a la papelera</item>
     </plurals>
     <string name="delete_for_good">Eliminar para siempre</string>
     <string name="photo_deleted">Eliminado</string>
@@ -172,18 +177,22 @@
     <plurals name="photos_deleted">
         <item quantity="one">%d foto eliminada</item>
         <item quantity="other">%d fotos eliminadas</item>
+            <item quantity="many">%d fotos eliminadas</item>
     </plurals>
     <plurals name="photos_not_deleted">
         <item quantity="one">%d foto no se pudo eliminar</item>
         <item quantity="other">%d fotos no se pudieron eliminar</item>
+            <item quantity="many">%d fotos no se pudieron eliminar</item>
     </plurals>
     <plurals name="files_deleted">
         <item quantity="one">%d archivo eliminado</item>
         <item quantity="other">%d archivos eliminados</item>
+            <item quantity="many">%d archivos eliminados</item>
     </plurals>
     <plurals name="files_not_deleted">
         <item quantity="one">%d archivo no se pudo eliminar</item>
         <item quantity="other">%d archivos no se pudieron eliminar</item>
+            <item quantity="many">%d archivos no se pudieron eliminar</item>
     </plurals>
     <string name="photos_trashed_some">%1$s. %2$s</string>
     <string name="rotate_photo">Girar</string>
