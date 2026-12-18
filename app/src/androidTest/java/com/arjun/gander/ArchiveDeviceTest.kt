@@ -99,6 +99,7 @@ class ArchiveDeviceTest {
     }
 
     /** The list's rows, as their titles or their message, once there are any. */
+
     /** Scrolls an adapter item into the viewport before Espresso tries to match its view. */
     private fun scrollToTitle(scenario: ActivityScenario<ViewerActivity>, title: String) {
         scenario.onActivity { activity ->
