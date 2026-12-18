@@ -16,11 +16,11 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.isVisible
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.roundToInt
-import androidx.core.view.isVisible
 
 /**
  * The title bar over a document: it goes up out of sight as the reader scrolls down and comes back
