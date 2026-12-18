@@ -1,5 +1,8 @@
 package com.arjun.gander
 
+import android.os.SystemClock
+import android.webkit.WebView
+import android.widget.FrameLayout
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.assertion.ViewAssertions.matches
@@ -42,6 +45,27 @@ class ViewerFormatsTest {
 
     private fun open(fixture: String) =
         ActivityScenario.launch<ViewerActivity>(DeviceFixtures.viewIntent(fixture))
+
+    /**
+     * Unknown binary files are classified off the main thread before their fallback page exists.
+     * Wait for that page instead of racing Espresso against the asynchronous classification.
+     */
+    private fun waitForJavaScriptWebView(scenario: ActivityScenario<ViewerActivity>) {
+        val deadline = SystemClock.uptimeMillis() + 15_000
+        while (SystemClock.uptimeMillis() < deadline) {
+            var ready = false
+            scenario.onActivity { activity ->
+                val container = activity.findViewById<FrameLayout>(R.id.container)
+                ready = (0 until container.childCount)
+                    .map { container.getChildAt(it) }
+                    .filterIsInstance<WebView>()
+                    .any { it.settings.javaScriptEnabled }
+            }
+            if (ready) return
+            SystemClock.sleep(50)
+        }
+        throw AssertionError("the fallback WebView did not appear")
+    }
 
     private fun expect(fixture: String, selector: String, text: String) {
         open(fixture).use {
@@ -102,7 +126,8 @@ class ViewerFormatsTest {
     /** A file of no known format whose bytes are not text gets the card, and its offer. */
     @Test
     fun anUnknownFormatThatIsNotTextOffersToShowItAsText() {
-        open("opaque.xyz").use {
+        open("opaque.xyz").use { scenario ->
+            waitForJavaScriptWebView(scenario)
             onWebView()
                 .withElement(findElement(Locator.ID, "asText"))
                 .check(webMatches(getText(), containsString("View as text")))
