@@ -99,6 +99,23 @@ class ArchiveDeviceTest {
     }
 
     /** The list's rows, as their titles or their message, once there are any. */
+    /** Scrolls an adapter item into the viewport before Espresso tries to match its view. */
+    private fun scrollToTitle(scenario: ActivityScenario<ViewerActivity>, title: String) {
+        scenario.onActivity { activity ->
+            val container = activity.findViewById<FrameLayout>(R.id.container)
+            val rv = (0 until container.childCount).map { container.getChildAt(it) }
+                .filterIsInstance<RecyclerView>().firstOrNull()
+                ?: throw AssertionError("archive list is missing")
+            val adapter = rv.adapter ?: throw AssertionError("archive adapter is missing")
+            val position = (0 until adapter.itemCount).firstOrNull { index ->
+                val holder = adapter.createViewHolder(rv, adapter.getItemViewType(index))
+                adapter.bindViewHolder(holder, index)
+                holder.itemView.findViewById<TextView>(R.id.title)?.text == title
+            } ?: throw AssertionError("archive entry not found: $title")
+            rv.scrollToPosition(position)
+        }
+    }
+
     private fun rows(scenario: ActivityScenario<ViewerActivity>): List<String> = waitFor("rows") {
         var titles: List<String>? = null
         scenario.onActivity { activity ->
@@ -301,6 +318,7 @@ class ArchiveDeviceTest {
     fun aFileUnderAPasswordOpensOnceItIsTyped() {
         ActivityScenario.launch<ViewerActivity>(DeviceFixtures.viewIntent("locked.zip")).use {
             rows(it)
+            scrollToTitle(scenario, "zipcrypto.txt")
             onView(allOf(withId(R.id.title), withText("zipcrypto.txt"))).perform(click())
             unlockWith("gander")
             waitForTheFileToOpen()
@@ -368,8 +386,9 @@ class ArchiveDeviceTest {
     // ---------------------------------------------------------------
 
     /** Whether [title]'s row is showing a picture rather than its badge, once there is one. */
-    private fun showsAPicture(scenario: ActivityScenario<ViewerActivity>, title: String): Boolean =
-        waitFor("a picture for $title") {
+    private fun showsAPicture(scenario: ActivityScenario<ViewerActivity>, title: String): Boolean {
+        scrollToTitle(scenario, title)
+        return waitFor("a picture for $title") {
             var shown: Boolean? = null
             scenario.onActivity { activity ->
                 val container = activity.findViewById<FrameLayout>(R.id.container)
@@ -382,6 +401,7 @@ class ArchiveDeviceTest {
             }
             shown
         }
+    }
 
     /** A stored photo's picture comes through a window onto the archive. */
     @Test
