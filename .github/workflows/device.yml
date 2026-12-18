@@ -10,6 +10,7 @@ on:
     # hour, because GitHub starts a job scheduled on the hour hours late.
     - cron: '17 21 * * *'
   push:
+    branches: [main]
     tags: ['v*']
   pull_request:
     branches: [main]
