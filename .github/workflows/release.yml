@@ -137,9 +137,18 @@ jobs:
           sha256sum "$apk"
           echo "path=$apk" >> "$GITHUB_OUTPUT"
 
+      - name: Preserve signed APK as a workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: todovisor-${{ steps.release.outputs.tag }}-signed-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Publish APK to GitHub Releases
         env:
-          GH_TOKEN: ${{ github.token }}
+          # A fine-grained PAT can be supplied when repository policy restricts GITHUB_TOKEN.
+          GH_TOKEN: ${{ secrets.TODOVISOR_RELEASE_TOKEN || github.token }}
           TAG: ${{ steps.release.outputs.tag }}
           APK: ${{ steps.apk.outputs.path }}
         shell: bash
