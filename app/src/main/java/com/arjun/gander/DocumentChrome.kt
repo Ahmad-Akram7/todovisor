@@ -20,6 +20,7 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.roundToInt
+import androidx.core.view.isVisible
 
 /**
  * The title bar over a document: it goes up out of sight as the reader scrolls down and comes back
@@ -386,7 +387,7 @@ internal class DocumentChrome(
     private fun held() = searching || !focused || screenReader()
 
     /** Whether the title bar is on screen, rather than slid away. */
-    fun shown(): Boolean = top.visibility == View.VISIBLE && top.translationY > -top.height + 1f
+    fun shown(): Boolean = top.isVisible && top.translationY > -top.height + 1f
 
     /** A tap on the document hides the bar, or brings it back. */
     fun toggle(): Boolean {
