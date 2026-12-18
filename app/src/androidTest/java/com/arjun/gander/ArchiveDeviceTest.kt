@@ -316,8 +316,8 @@ class ArchiveDeviceTest {
      */
     @Test
     fun aFileUnderAPasswordOpensOnceItIsTyped() {
-        ActivityScenario.launch<ViewerActivity>(DeviceFixtures.viewIntent("locked.zip")).use {
-            rows(it)
+        ActivityScenario.launch<ViewerActivity>(DeviceFixtures.viewIntent("locked.zip")).use { scenario ->
+            rows(scenario)
             scrollToTitle(scenario, "zipcrypto.txt")
             onView(allOf(withId(R.id.title), withText("zipcrypto.txt"))).perform(click())
             unlockWith("gander")
