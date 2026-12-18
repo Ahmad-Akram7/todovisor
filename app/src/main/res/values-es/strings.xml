@@ -103,7 +103,6 @@
     <string name="switch_to_play">Cambiar a Google Play</string>
     <string name="share_app">Compartir</string>
     <string name="share_app_text">TodoVisor, un visor de archivos sin conexión para Android: %1$s</string>
-    <string name="about_version">Versión %1$s</string>
     <string name="about_permissions_label">Permisos que pide esta app</string>
     <string name="about_permissions_none">Ninguno</string>
     <string name="about_permissions_detail">Se le pregunta a Android en este momento, no está escrito de antemano. Tampoco tiene permiso de internet, así que no puede enviar tus archivos a ningún lado.</string>
@@ -233,9 +232,7 @@
     <string name="filter_excel">Excel</string>
     <string name="filter_media">Medios</string>
     <string name="filter_other">Otros</string>
-    <string name="filter_photos">Fotos</string>
     <string name="sort_line">Orden: %1$s</string>
-    <string name="type_line">Tipo: %1$s</string>
     <string name="language">Idioma</string>
     <string name="language_system">Usar el idioma del dispositivo</string>
     <string name="language_english">Inglés</string>
@@ -245,13 +242,11 @@
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
     <string name="clear_recents">Limpiar recientes</string>
-    <string name="clear_recents_title">¿Limpiar los archivos recientes?</string>
     <string name="clear_recents_message">Los archivos se quedan donde están. TodoVisor solo olvida la lista y pierde el acceso a los que abrió por su cuenta.</string>
     <string name="clear_recents_confirm">Limpiar</string>
     <string name="remove_from_recents">Quitar de recientes</string>
     <string name="pin">Fijar arriba</string>
     <string name="unpin">Desfijar</string>
-    <string name="pinned">Fijado</string>
     <string name="recent_menu">Acciones del archivo</string>
     <string name="progress_page">pág. %1$d/%2$d</string>
     <string name="progress_slide">diap. %1$d/%2$d</string>
@@ -267,11 +262,4 @@
     <string name="detail_exact_size">%1$s (%2$s bytes)</string>
     <string name="open_as_plain_text">Abrir como texto plano</string>
     <string name="open_as_plain_text_message">El formato de este archivo no se reconoce. Se puede mostrar como texto plano sin salir de TodoVisor.</string>
-    <string name="welcome_word">Word</string>
-    <string name="welcome_excel">Excel</string>
-    <string name="welcome_slides">PowerPoint</string>
-    <string name="welcome_photos">Fotos</string>
-    <string name="welcome_video">Video</string>
-    <string name="welcome_audio">Audio</string>
-    <string name="welcome_text">Texto</string>
 </resources>
