@@ -111,8 +111,7 @@ jobs:
             echo "apksigner was not found under $sdk_root/build-tools." >&2
             exit 1
           fi
-          chmod +x "$apksigner"
-          "$apksigner" verify --verbose --print-certs "$apk"
+          bash "$apksigner" verify --verbose --print-certs "$apk"
           sha256sum "$apk"
           echo "path=$apk" >> "$GITHUB_OUTPUT"
 
